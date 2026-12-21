@@ -1,110 +1,194 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Watchful</title>
-<link rel="canonical" href="https://thewatchfulgame.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 62'%3E%3Crect width='52' height='62' fill='%23080e19'/%3E%3Cpath fill='none' stroke='%23ffe2a8' stroke-width='1.4' d='M26 2L50 16V46L26 60 2 46V16Z M26 7L46 19V44L26 55 6 44V19Z M16 16C16 28 36 35 36 46 M36 16C36 28 16 35 16 46 M20 22H32 M20 40H32 M17 45H35 M17 17H35'/%3E%3Ccircle cx='26' cy='31' r='3' fill='%23ffe2a8'/%3E%3C/svg%3E">
-<style>
-:root{--gold:#ffe2a8;--paper:#fffffc;--ink:#10241f;--dim:#d7c7a4}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%}
-body{
-  background:radial-gradient(ellipse at 52% 110%,#193f63,#0d1c34 53%,#080e19);
-  color:var(--paper);
-  font:16px/1.55 "Segoe UI",sans-serif;
-}
-main{width:min(40rem,100%);margin:0 auto;padding:12vh 22px 72px;text-align:center}
-.sigil{width:72px;height:86px;color:var(--gold)}
-.sigil path{fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
-h1{margin:28px 0 12px;font:500 22px "Segoe UI",sans-serif;letter-spacing:.34em;font-weight:500}
-.lede{margin:0;color:var(--gold);font-weight:600}
-.rating{margin:14px 0 0;color:var(--dim);font-size:14px}
-.play{
-  margin-top:28px;
-  display:inline-flex;align-items:center;justify-content:center;
-  min-width:148px;min-height:48px;padding:12px 28px;
-  border-radius:4px;text-decoration:none;
-  color:var(--ink);background:linear-gradient(#fae3b5,#d9b477);
-  font-weight:650;letter-spacing:.08em;
-}
-.play:hover{filter:brightness(1.08)}
-section{margin-top:56px}
-h2{margin:0 0 10px;font:600 13px "Segoe UI",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-.support p,.about p{margin:0 auto;max-width:34rem;color:var(--dim)}
-.ways{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
-.action,button.action{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-height:44px;padding:10px 18px;
-  border:1px solid var(--gold);border-radius:4px;
-  background:transparent;color:var(--gold);
-  font:650 15px "Segoe UI",sans-serif;letter-spacing:.04em;
-  text-decoration:none;cursor:pointer;
-}
-.action:hover,button.action:hover{background:rgba(255,226,168,.08)}
-.fine{margin-top:14px;font-size:14px}
-.address{margin-top:14px;color:var(--paper);font-weight:600}
-.address button{
-  margin-left:8px;
-  border:0;padding:0;background:none;
-  color:var(--gold);font:inherit;font-weight:650;
-  text-decoration:underline;cursor:pointer;
-}
-#copied{min-height:1.4em;margin-top:8px}
-.about p+p{margin-top:12px}
-.about a{color:var(--gold);font-weight:650}
-a:focus-visible,button:focus-visible{outline:2px solid #81e9ed;outline-offset:4px}
-@media (prefers-reduced-motion:reduce){a,button{transition:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Watchful</title>
+  <link rel="canonical" href="https://thewatchfulgame.com/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 62'%3E%3Crect width='52' height='62' fill='%23080e19'/%3E%3Cpath fill='none' stroke='%23ffe2a8' stroke-width='1.4' d='M26 2L50 16V46L26 60 2 46V16Z M26 7L46 19V44L26 55 6 44V19Z M16 16C16 28 36 35 36 46 M36 16C36 28 16 35 16 46 M20 22H32 M20 40H32 M17 45H35 M17 17H35'/%3E%3Ccircle cx='26' cy='31' r='3' fill='%23ffe2a8'/%3E%3C/svg%3E">
+  <style>
+    :root{color-scheme:dark;--gold:#ffe2a8;--paper:#fffaf0;--dim:#d7c7a4;font:16px/1.5 "Segoe UI",sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100svh;text-align:center;color:var(--paper);background:#070e19}
+    footer{font-size:14px;color:#c2d3e5;padding:18px}
+    main{display:flex;flex-direction:column;align-items:center;isolation:isolate;min-height:100svh;padding-bottom:20px}
+    .hero{position:relative;width:100%;flex:1;min-height:clamp(430px,42vw,850px);text-shadow:0 2px 12px #000}
+    .art{position:absolute;inset:auto 0 -38px;height:min(63vw,100% + 38px);z-index:-1}
+    .art img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 79%}
+    .art::after{content:"";position:absolute;inset:0;background:
+      linear-gradient(#070e19bc,transparent 45%,transparent 76%,#070e19 100%),
+      radial-gradient(ellipse 44% 34% at 50% 14%,#070e19ed,transparent)}
+    .sigil{display:block;margin:clamp(16px,2.4vh,44px) auto 0;width:clamp(142px,min(14vw,21vh),240px);color:var(--gold)}
+    h1{font:500 clamp(22px,min(4.2vw,6.8vh),64px)/1.25 "Segoe UI",sans-serif;letter-spacing:.28em;padding-left:.28em;margin:6px 0}
+    .hero p{margin:0;color:var(--gold);font:clamp(18px,2vw,23px)/1.4 Georgia,serif}
+    nav{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;width:min(520px,92%)}
+    nav a{
+      display:grid;justify-items:center;gap:6px;text-decoration:none;color:var(--paper);
+      padding:18px 10px;background:#081528de;border:1px solid #ffe2a86b;border-radius:5px;
+      transition:background-color .16s,border-color .16s
+    }
+    nav a svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round;color:var(--gold)}
+    nav strong{font:normal 28px/1.35 Georgia,serif}
+    nav span{color:#c2d3e5;font-size:15px}
+    nav a:hover{background-color:#142d49;border-color:var(--gold)}
+    a:focus-visible,button:focus-visible{outline:3px solid #81e9ed;outline-offset:5px}
+    .play{background:linear-gradient(#ffe9c0,#e2bf82);color:#142239}
+    .play svg,.play span{color:inherit}
+    .play:hover{background:linear-gradient(#fff0d4,#f9d692)}
+    a.request{display:inline-flex;margin-top:18px;padding:10px 18px;color:#9fe6ff;border:1px solid #9fe6ff55;border-radius:5px;background:#091831a8;text-decoration:none;align-items:center;gap:8px}
+    a.request:hover{border-color:var(--gold);color:var(--gold)}
+    a.request svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round}
+    .support,.about{width:min(40rem,92%);margin:48px auto 0;text-align:center}
+    .support h2,.about h2{margin:0 0 10px;font:600 13px "Segoe UI",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+    .support p,.about p{margin:0 auto;max-width:34rem;color:var(--dim)}
+    .ways{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+    .action,button.action{
+      display:inline-flex;align-items:center;justify-content:center;
+      min-height:44px;padding:10px 18px;
+      border:1px solid var(--gold);border-radius:4px;
+      background:transparent;color:var(--gold);
+      font:650 15px "Segoe UI",sans-serif;letter-spacing:.04em;
+      text-decoration:none;cursor:pointer;
+    }
+    .action:hover,button.action:hover{background:rgba(255,226,168,.08)}
+    .fine{margin-top:14px;font-size:14px}
+    .address{margin-top:14px;color:var(--paper);font-weight:600}
+    .address button{
+      margin-left:8px;border:0;padding:0;background:none;
+      color:var(--gold);font:inherit;font-weight:650;
+      text-decoration:underline;cursor:pointer;
+    }
+    #copied{min-height:1.4em;margin-top:8px}
+    .about p+p{margin-top:12px}
+    @media(max-width:960px),(max-aspect-ratio:5/4){
+      main{min-height:100svh}
+      .hero{display:flex;flex-direction:column;justify-content:center;min-height:0}
+      .art{position:relative;inset:auto;height:63vw;margin:-8vw 0 -7vw;order:1}
+      .art::after{background:linear-gradient(#070e19,transparent 32%,transparent 82%,#070e19)}
+      .sigil{margin-top:12px}
+    }
+    @media(max-width:660px){
+      footer{padding:12px}
+      h1{letter-spacing:.18em;padding-left:.18em}
+      .art{height:63vw;margin:-3vw 0 -4vw}
+      nav{grid-template-columns:1fr;max-width:400px;gap:10px}
+      nav a{grid-template-columns:40px 1fr;gap:0 15px;text-align:left;justify-items:start;padding:13px 20px}
+      nav a svg{grid-row:span 2;align-self:center;justify-self:center}
+      a.request{margin-top:12px;padding:10px 8px;font-size:14px}
+      nav strong{font-size:23px}
+    }
+    @media(prefers-reduced-motion:reduce){nav a{transition:none}}
+  </style>
+  <link rel="stylesheet" href="/atlas.css">
+  <script type="module" src="/atlas.js"></script>
 </head>
 <body>
-<main>
-<svg class="sigil" viewBox="0 0 52 62" aria-hidden="true"><path d="M26 2L50 16V46L26 60 2 46V16Z M26 7L46 19V44L26 55 6 44V19Z"/><path d="M16 16C16 28 36 35 36 46 M36 16C36 28 16 35 16 46 M20 22H32 M20 40H32 M17 45H35 M17 17H35"/><circle cx="26" cy="31" r="3" fill="currentColor" stroke="none"/></svg>
-<h1>THE WATCHFUL</h1>
-<p class="lede">This game is in development.</p>
-<p class="rating">Rated 16+ for fantasy combat, intense motion, and possible strong language.</p>
-<a class="play" href="https://play.thewatchfulgame.com/">Play</a>
-
-<section class="support" aria-labelledby="support-title">
-  <h2 id="support-title">Support development</h2>
-  <p>This game is free. A gift pays for the time to keep building it.</p>
-  <div class="ways">
-    <form action="https://www.paypal.com/donate" method="post" target="_blank">
-      <input type="hidden" name="business" value="mrwilson27@gmail.com">
-      <input type="hidden" name="currency_code" value="USD">
-      <input type="hidden" name="item_name" value="The Watchful">
-      <button class="action" type="submit">Card or PayPal</button>
-    </form>
-    <form action="https://www.paypal.com/donate" method="post" target="_blank">
-      <input type="hidden" name="business" value="mrwilson27@gmail.com">
-      <input type="hidden" name="currency_code" value="USD">
-      <input type="hidden" name="item_name" value="The Watchful, anonymous">
-      <button class="action" type="submit">Give anonymously</button>
-    </form>
-  </div>
-  <p class="address">Zelle <span id="zelle">mrwilson27@gmail.com</span> <button type="button" id="copy">Copy</button></p>
-  <p class="fine">Cards are taken on the PayPal page. An anonymous gift is not thanked by name. Zelle shows your name to the recipient and does not take a card.</p>
-  <p class="fine" id="copied" role="status"></p>
-</section>
-
-<section class="about" aria-labelledby="about-title">
-  <h2 id="about-title">Mark Ryan Wilson</h2>
-  <p>Making The Watchful.</p>
-  <p class="contact">markup.ux@gmail.com</p>
-</section>
-</main>
-<script>
-document.getElementById('copy').addEventListener('click',async()=>{
-  const address=document.getElementById('zelle').textContent
-  const note=document.getElementById('copied')
-  try{
-    await navigator.clipboard.writeText(address)
-    note.textContent='Copied. In your bank app, choose Zelle and send to '+address+'.'
-  }catch{
-    note.textContent='In your bank app, choose Zelle and send to '+address+'.'
-  }
-})
-</script>
+  <main>
+    <div class="hero">
+      <div class="art">
+        <img src="/adventurer.jpg" srcset="/adventurer-1920.jpg 1920w, /adventurer.jpg 3840w"
+          sizes="100vw" width="3840" height="2150" fetchpriority="high"
+          alt="A lone adventurer facing a vast city of glowing portals and floating screens.">
+      </div>
+      <svg class="sigil" viewBox="0 0 280 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15">
+        <path opacity=".55" d="M0 50h82m116 0h82"/>
+        <path d="m86 46 4 4-4 4-4-4Zm108 0 4 4-4 4-4-4Z"/>
+        <g transform="translate(101 3.5) scale(1.5)">
+          <path d="M26 2 50 16V46L26 60 2 46V16Z M26 7 46 19V44L26 55 6 44V19Z"/>
+          <path d="M16 16C16 28 36 35 36 46M36 16C36 28 16 35 16 46M20 22H32M20 40H32M17 45H35M17 17H35"/>
+          <circle cx="26" cy="31" r="3" fill="currentColor" stroke="none"/>
+        </g>
+      </svg>
+      <h1>THE WATCHFUL</h1>
+      <p>An open world for game development.</p>
+    </div>
+    <nav aria-label="The Watchful">
+      <a class="play" href="https://play.thewatchfulgame.com/">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4 27 16 8 28Z"/></svg>
+        <strong>Play</strong><span>Explore the world</span>
+      </a>
+      <a href="#support">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28C12 24 3 18 3 11a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 7-9 13-13 17Z"/></svg>
+        <strong>Support</strong><span>Help fund development</span>
+      </a>
+    </nav>
+    <a class="request" href="#world-map">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15M15 6v15"/></svg>
+      World map ↓
+    </a>
+  </main>
+  <section id="world-map" aria-labelledby="mapTitle">
+    <div class="mapHeader">
+      <div><small>The Watchful</small><h2 id="mapTitle">World map</h2></div>
+      <div id="sectors" role="group" aria-label="Map region" hidden></div>
+    </div>
+    <div id="mapScene">
+      <canvas id="relief" aria-label="Terrain, fast-travel destinations and transit routes. Use the destination menu to select a place."></canvas>
+      <div id="signal" hidden aria-hidden="true"></div>
+      <div id="pinLabels"></div>
+      <div id="mapHint" role="status">Loading world map…</div>
+    </div>
+    <div id="mapPanel" hidden>
+      <button id="areaPreview" type="button" aria-haspopup="dialog" aria-controls="areaDialog" disabled>
+        <span>Loading preview…</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+      </button>
+      <div>
+        <label for="destination">Destination</label>
+        <select id="destination"></select>
+      </div>
+      <div id="placeInfo" aria-live="polite">
+        <div id="placeText"></div>
+        <div id="placeCoords"></div>
+      </div>
+      <a class="play" id="visit" href="https://play.thewatchfulgame.com/">Play here →</a>
+    </div>
+    <dialog id="areaDialog" aria-labelledby="areaName">
+      <form method="dialog"><h3 id="areaName"></h3><button aria-label="Close area preview">×</button></form>
+      <img alt="">
+    </dialog>
+    <div class="mapLinks">
+      <div id="lineKey" hidden><span>Tideway</span><span>Sunfall</span><span>Bridges &amp; trails</span></div>
+    </div>
+  </section>
+  <section class="support" id="support" aria-labelledby="support-title">
+    <h2 id="support-title">Support development</h2>
+    <p>This game is free. A gift pays for the time to keep building it.</p>
+    <div class="ways">
+      <form action="https://www.paypal.com/donate" method="post" target="_blank">
+        <input type="hidden" name="business" value="mrwilson27@gmail.com">
+        <input type="hidden" name="currency_code" value="USD">
+        <input type="hidden" name="item_name" value="The Watchful">
+        <button class="action" type="submit">Card or PayPal</button>
+      </form>
+      <form action="https://www.paypal.com/donate" method="post" target="_blank">
+        <input type="hidden" name="business" value="mrwilson27@gmail.com">
+        <input type="hidden" name="currency_code" value="USD">
+        <input type="hidden" name="item_name" value="The Watchful, anonymous">
+        <button class="action" type="submit">Give anonymously</button>
+      </form>
+    </div>
+    <p class="address">Zelle <span id="zelle">mrwilson27@gmail.com</span> <button type="button" id="copy">Copy</button></p>
+    <p class="fine">Cards are taken on the PayPal page. An anonymous gift is not thanked by name. Zelle shows your name to the recipient and does not take a card.</p>
+    <p class="fine" id="copied" role="status"></p>
+  </section>
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">Mark Ryan Wilson</h2>
+    <p>Making The Watchful.</p>
+    <p class="contact">markup.ux@gmail.com</p>
+  </section>
+  <footer>The game is free and in development. Rated 16+ for fantasy combat, intense motion, and possible strong language.</footer>
+  <script>
+  document.getElementById('copy').addEventListener('click',async()=>{
+    const address=document.getElementById('zelle').textContent
+    const note=document.getElementById('copied')
+    try{
+      await navigator.clipboard.writeText(address)
+      note.textContent='Copied. In your bank app, choose Zelle and send to '+address+'.'
+    }catch{
+      note.textContent='In your bank app, choose Zelle and send to '+address+'.'
+    }
+  })
+  </script>
 </body>
 </html>
