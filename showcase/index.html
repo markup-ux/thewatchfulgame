@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>World &amp; character showcase · The Watchful</title>
+  <meta name="description" content="A 4K development preview of The Watchful. Explore the Celestial Gate and Treehouse, see all 17 characters and their abilities, and ride Sunfall and Tideway. Music by Maginary.">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://thewatchfulgame.com/showcase/">
+  <meta property="og:title" content="The Watchful · 4K development preview">
+  <meta property="og:url" content="https://thewatchfulgame.com/showcase/">
+  <meta property="og:description" content="Beyond the Celestial Gate, then all 17 characters, 68 abilities and two rides. Music by Maginary.">
+  <meta property="og:image" content="https://thewatchfulgame.com/showcase/conservatory.jpg">
+  <link rel="stylesheet" href="film.css">
+  <link rel="preload" href="conservatory.jpg" as="image">
+  <script src="vendor/hls.light.min.js" defer></script>
+  <script src="film.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">
+      <svg viewBox="0 0 52 62" aria-hidden="true"><path d="M26 2 50 16V46L26 60 2 46V16Z M26 7 46 19V44L26 55 6 44V19Z M16 16C16 28 36 35 36 46M36 16C36 28 16 35 16 46M20 22H32M20 40H32M17 45H35M17 17H35"/></svg>
+      The Watchful
+    </a>
+    <a class="play" href="https://play.thewatchfulgame.com/">Play game</a>
+  </header>
+  <main>
+    <section class="screen" aria-label="Showcase video">
+      <video id="film" playsinline controls preload="none" poster="conservatory.jpg" aria-label="The Watchful development preview with on-screen ability descriptions and music by Maginary"></video>
+      <button id="start" hidden aria-label="Play the showcase">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 17 47 32 25 47Z" fill="currentColor"/></svg>
+      </button>
+    </section>
+    <p id="notice" role="status" hidden></p>
+    <noscript>Enable JavaScript to play this film, or <a href="index.m3u8">open the stream in an HLS player</a>.</noscript>
+    <div class="caption">
+      <div>
+        <p class="eyebrow">Work in progress <span>✦</span> 6:21</p>
+        <h1>World &amp; character showcase</h1>
+        <p>Music by <strong>Maginary</strong> · “Dream” and “Time”</p>
+      </div>
+      <div class="tools">
+        <label>Chapters<select id="chapters" aria-label="Jump to chapter"></select></label>
+        <label>Quality<select id="quality"><option value="auto">Auto</option><option value="2160">4K</option><option value="1080">1080p</option></select></label>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
