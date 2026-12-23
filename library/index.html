@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e16">
+  <link rel="canonical" href="https://thewatchfulgame.com/library/">
+  <meta name="description" content="Browse and download free 3D assets from The Watchful. Rotate models and explore the world’s environments.">
+  <title>Asset Library · The Watchful</title>
+  <link rel="icon" href="sigil.svg">
+  <link rel="stylesheet" href="library.css">
+  <script defer src="bundles.js"></script>
+  <script defer src="site-start.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 4a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 18 4v17l-6-4.4L6 21Z"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-4.8-4.8L12 15l4.8-4.8M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 3.5 20 12 5 20.5Z"/></symbol>
+    <symbol id="box" viewBox="0 0 24 24"><path d="m12 1.75 9 5.13v10.24l-9 5.13-9-5.13V6.88ZM3 6.88 12 12l9-5.12M12 12v10"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+    <symbol id="sort" viewBox="0 0 24 24"><path d="M3 6h18M3 12h12M3 18h6"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 13 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 5-7 10-10 13Z"/></symbol>
+  </svg>
+  <a class="skip" href="#models">Skip to assets</a>
+  <header>
+    <div class="wrap top">
+      <a class="wordmark" href="https://thewatchfulgame.com/"><img src="sigil.svg" alt="">The Watchful</a>
+      <button id="menu" aria-label="Site navigation" aria-expanded="false" aria-controls="navigation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <nav id="navigation" aria-label="Main">
+        <a href="/library/" aria-current="page">Asset Library</a>
+        <a href="https://thewatchfulgame.com/showcase/">Showcase</a>
+        <a href="https://thewatchfulgame.com/#world-map">World Map</a>
+        <button class="support-link" aria-haspopup="dialog" aria-controls="support"><svg aria-hidden="true"><use href="#heart"/></svg>Support</button>
+      </nav>
+      <a class="play" href="https://play.thewatchfulgame.com/"><svg aria-hidden="true"><use href="#play"/></svg>Play</a>
+    </div>
+  </header>
+  <main>
+    <div class="banner">
+      <div class="wrap intro">
+        <div class="eyebrow"><span class="thread"></span>The Loom</div>
+        <h1>Asset Library</h1>
+        <p>Download models, textures and more for free.<br class="wide"> Your support helps keep the library growing.</p>
+      </div>
+    </div>
+    <p class="wrap" role="status" id="loading-library">Loading the library…</p>
+    <section class="wrap" inert id="models" aria-label="Downloads">
+      <div class="tools">
+        <div class="tabs" role="group" aria-label="Collection">
+          <button id="all" aria-pressed="true"><svg aria-hidden="true"><use href="#grid"/></svg>All assets <span id="total"></span></button>
+          <button id="saved" aria-pressed="false"><svg aria-hidden="true"><use href="#bookmark"/></svg>Saved <span id="saved-count"></span></button>
+        </div>
+        <div class="filters">
+          <label class="field search"><svg aria-hidden="true"><use href="#search"/></svg>
+            <input type="search" id="query" aria-label="Search assets and files" placeholder="Search assets and files" maxlength="100">
+          </label>
+          <label class="field order">
+            <svg aria-hidden="true"><use href="#sort"/></svg>
+            <select id="order" aria-label="Sort assets">
+              <option value="featured">Featured</option>
+              <option value="name">Name A–Z</option>
+              <option value="files">Most files</option>
+              <option value="size">Size ↑</option>
+            </select>
+            <svg aria-hidden="true"><use href="#chevron"/></svg>
+          </label>
+        </div>
+      </div>
+      <div class="kinds">
+        <div id="categories" role="group" aria-label="Filter by category"></div>
+        <label class="field order mobile-category">
+          <select id="category" aria-label="Filter by category"></select>
+          <svg aria-hidden="true"><use href="#chevron"/></svg>
+        </label>
+      </div>
+      <div class="results"><div id="status" role="status"></div>
+        <a id="bundle" hidden download="The Watchful - Assets.zip"><svg aria-hidden="true"><use href="#down"/></svg><span></span></a>
+      </div>
+      <div id="catalog"></div>
+      <button id="more" hidden></button>
+      <div id="empty" hidden>
+        <h2></h2><p></p><button id="reset">Show all assets</button>
+      </div>
+      <noscript>Enable JavaScript to browse the library.</noscript>
+    </section>
+    <section class="wrap invitation" aria-labelledby="give-title">
+      <div>
+        <h2 id="give-title">Take what you need. Create something extraordinary.</h2>
+        <p>Every download is free. If these assets helped you build something, a gift helps cover hosting and the time to make more.</p>
+      </div>
+      <button class="support-link" aria-haspopup="dialog" aria-controls="support"><svg aria-hidden="true"><use href="#heart"/></svg>Support development</button>
+    </section>
+  </main>
+  <footer class="wrap"><span>The Watchful &nbsp; / &nbsp; Asset Library</span><a id="everything" hidden download="The Watchful - Assets.zip"></a><a id="checksums" hidden download="checksums.sha256">File checksums</a><a href="#top">Back to top ↑</a></footer>
+  <template id="card">
+    <article>
+      <button class="inspect" aria-haspopup="dialog">
+        <img class="portrait" alt="" loading="lazy" decoding="async">
+        <span class="caption">
+          <span class="title"></span>
+          <span class="meta"></span>
+        </span>
+        <span class="action"><svg aria-hidden="true"><use href="#down"/></svg></span>
+      </button>
+      <button class="pin"><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+    </article>
+  </template>
+  <dialog id="details" aria-labelledby="model-name">
+    <button id="close" class="circle" aria-label="Close details" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    <div class="split">
+      <div class="gallery">
+        <div class="stage">
+          <img id="still" alt="">
+          <video id="movie" hidden controls playsinline muted preload="none" aria-label="In-game film"></video>
+          <div id="orbit" hidden>
+            <canvas id="model" tabindex="0" aria-describedby="model-help"></canvas>
+            <span id="model-help" class="sr">Drag or use the arrow keys to rotate. Scroll, pinch or use plus and minus to zoom. Right-drag to pan. Press Home to reset.</span>
+            <span id="drag-hint" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 8C-3 11 2 17 12 17S27 11 18 8M9 14l3 3-3 3"/><circle cx="12" cy="8" r="4"/></svg>Drag to rotate
+            </span>
+            <div id="model-tools" role="group" aria-label="Model controls">
+              <button id="motion-toggle" hidden>Pause</button>
+              <button id="zoom-out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+              <button id="zoom-in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+              <button id="recenter" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 1 7"/></svg></button>
+            </div>
+          </div>
+          <span id="media-status" role="status" hidden></span>
+          <a id="full-size" target="_blank" rel="noopener" aria-label="Open full-size area image" title="Open full-size area image" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></a>
+          <div id="player" hidden>
+            <span id="now-playing"></span>
+            <audio id="audio" controls preload="none"></audio>
+          </div>
+        </div>
+        <div class="preview-options">
+          <div id="sequence" hidden>
+            <button id="previous-view" aria-label="Previous preview"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+            <select id="view-choice" aria-label="Choose preview"></select>
+            <button id="next-view" aria-label="Next preview"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+          <div id="angles" role="group" aria-label="Preview"></div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="eyebrow" id="type"></div>
+        <h2 id="model-name"></h2>
+        <p id="description"></p>
+        <dl id="stats"></dl>
+        <div class="download-heading">
+          <h3 id="files-title">Free downloads</h3>
+          <button class="support-link" aria-haspopup="dialog" aria-controls="support"><svg aria-hidden="true"><use href="#heart"/></svg>Support development</button>
+        </div>
+        <input id="file-filter" type="search" aria-label="Filter downloads" placeholder="Find a file in this set" hidden>
+        <div id="downloads"></div>
+        <p id="no-files" hidden>No matching files in this set.</p>
+        <p class="terms">Gifts are optional. No additional reuse license is granted with this download.</p>
+        <details>
+          <summary><span id="list-title"></span><svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+          <ul id="animations"></ul>
+        </details>
+        <div id="related"></div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="support" aria-labelledby="support-title" aria-describedby="support-copy">
+    <button class="circle" id="close-support" aria-label="Close support" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    <section>
+      <div class="eyebrow"><span class="thread"></span>The Watchful</div>
+      <h2 id="support-title">Support development</h2>
+      <p id="support-copy">Every download is free. Your gift helps pay for hosting and gives me time to build new assets for the community.</p>
+      <form id="gift" action="https://www.paypal.com/donate" method="post" target="_blank" rel="noopener noreferrer">
+        <input type="hidden" name="business" value="mrwilson27@gmail.com">
+        <input type="hidden" name="currency_code" value="USD">
+        <input type="hidden" name="item_name" value="The Watchful">
+        <input type="hidden" name="amount" disabled>
+        <fieldset>
+          <legend>Optional gift in USD</legend>
+          <div class="amount-options">
+            <label><input type="radio" name="choice" value="5" checked><span>$5</span></label>
+            <label><input type="radio" name="choice" value="10"><span>$10</span></label>
+            <label><input type="radio" name="choice" value="25"><span>$25</span></label>
+            <label><input type="radio" name="choice" value="custom"><span>Custom</span></label>
+          </div>
+        </fieldset>
+        <label id="custom-gift" hidden>Amount in USD
+          <input type="text" id="custom-value" inputmode="decimal" autocomplete="off" placeholder="Enter an amount" maxlength="12" disabled required>
+        </label>
+        <button type="submit" id="paypal">Continue to PayPal</button>
+        <p class="note">Review the amount on PayPal before confirming your gift.</p>
+      </form>
+      <details id="zelle">
+        <summary>Give with Zelle<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+        <p>Choose your amount in your bank’s app and verify the recipient before sending.</p>
+        <div class="recipient"><span id="zelle-address"></span><button id="copy-zelle">Copy</button></div>
+        <span id="copy-result" role="status"></span>
+      </details>
+      <button id="return-library">Keep browsing</button>
+    </section>
+  </dialog>
+</body>
+</html>
