@@ -29,6 +29,7 @@ label{display:grid;gap:.45rem;min-width:0}
 select{font:400 1rem "Segoe UI",sans-serif;color:var(--paper);background:#101e33;border:1px solid var(--line);border-radius:4px;min-height:2.9rem;max-width:100%;padding:.5rem .75rem;cursor:pointer}
 #notice{color:var(--gold);padding-top:1rem}
 @media(max-width:660px){
+  #start svg{width:clamp(2.75rem,14vw,4rem)}
  body{padding:0 0 1.5rem}
  header,.caption,#notice{margin-inline:1rem}
  .brand{font-size:.83rem;gap:.47rem;letter-spacing:.15em}
