@@ -11,6 +11,9 @@ const libraryTitle = document.title
 const assetHash = asset => '#asset=' + encodeURIComponent(asset.id)
 const linkedId = () => new URLSearchParams(location.hash.slice(1)).get('asset')
 const pageSize = 24
+const latestCount = 7
+const latestList = $('latest-list')
+const grid = $('asset-grid')
 const categories = ['Characters','Objects','Equipment','Environments','Wildlife','Animations','Textures','Materials','Effects','Audio','Artwork','Films']
 const saved = new Set()
 let savedOnly = false
@@ -106,7 +109,7 @@ function createCard(asset) {
   }
   setPin(pin,asset)
   pin.onclick = () => {
-    const index = Array.from($('catalog').children).indexOf(card)
+    const index = Array.from(grid.children).indexOf(card)
     if (saved.has(asset.id)) saved.delete(asset.id)
     else saved.add(asset.id)
     try { localStorage.setItem(storageKey,JSON.stringify([...saved])) } catch { /* Session only. */ }
@@ -114,7 +117,7 @@ function createCard(asset) {
     $('saved-count').textContent = saved.size
     if (savedOnly) {
       render()
-      const visible = $('catalog').children
+      const visible = grid.children
       const next = visible[Math.min(index, visible.length-1)]
       const target = next ? next.querySelector('.pin') : $('saved')
       target.focus({preventScroll:true})
@@ -141,6 +144,24 @@ for (const name of categories) {
   $('category').add(new Option(name+' ('+count+')',name))
 }
 $('category').onchange = event=>choose(event.target.value)
+function updateLatestControls() {
+  const end = latestList.scrollWidth - latestList.clientWidth
+  $('latest-controls').hidden = end <= 1
+  $('latest-prev').disabled = latestList.scrollLeft <= 1
+  $('latest-next').disabled = latestList.scrollLeft >= end - 1
+}
+function scrollLatest(direction) {
+  const cards = latestList.children
+  if (cards.length < 2) return
+  const step = cards[1].offsetLeft - cards[0].offsetLeft
+  const visible = Math.max(1, Math.floor(latestList.clientWidth / step))
+  latestList.scrollBy({left:direction * step * visible,
+    behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'})
+}
+$('latest-prev').onclick = () => scrollLatest(-1)
+$('latest-next').onclick = () => scrollLatest(1)
+latestList.addEventListener('scroll',updateLatestControls,{passive:true})
+new ResizeObserver(updateLatestControls).observe(latestList)
 function render(append=false) {
   // The publisher puts each new release first. Keep its order for Newest first.
   const result = models.filter(m => (!savedOnly || saved.has(m.id)) &&
@@ -152,9 +173,22 @@ function render(append=false) {
   $('saved-count').textContent = saved.size
   $('category').value = category
   for (const button of $('categories').children) button.setAttribute('aria-pressed',button.textContent===category)
-  if (!append) $('catalog').replaceChildren()
-  const previous = $('catalog').children.length
-  $('catalog').append(...result.slice(previous,limit).map(createCard))
+  const home = !savedOnly && !category && !query.value.trim() && order.value==='newest'
+  const leading = home ? Math.min(latestCount,result.length) : 0
+  if (!append) {
+    $('latest').hidden = !leading
+    $('more-title').hidden = !leading || result.length<=leading
+    latestList.replaceChildren(...result.slice(0,leading).map(asset=>{
+      const card=createCard(asset)
+      card.querySelector('.meta').textContent=asset.category
+      return card
+    }))
+    latestList.scrollLeft=0
+    grid.replaceChildren()
+    updateLatestControls()
+  }
+  const previous = grid.children.length
+  grid.append(...result.slice(leading+previous,limit).map(createCard))
   const count = result.length
   $('more').hidden = count<=limit
   $('more').textContent = 'Show '+Math.min(pageSize, count-limit)+' more  ·  '+(count-limit)+' remaining'
@@ -171,7 +205,7 @@ function render(append=false) {
     $('empty').querySelector('p').textContent = noPins ?
       'Use the bookmark on an asset to save it in this browser.' : 'Try another name or clear your filters.'
   }
-  if (append) $('catalog').children[previous]?.querySelector('.inspect').focus({preventScroll:true})
+  if (append) grid.children[previous]?.querySelector('.inspect').focus({preventScroll:true})
 }
 $('more').onclick = () => { limit += pageSize; render(true) }
 $('all').onclick = () => { savedOnly=false; query.value=''; choose('') }

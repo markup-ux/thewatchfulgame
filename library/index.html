@@ -8,9 +8,9 @@
   <meta name="description" content="Browse and download free 3D assets from The Watchful. Rotate models and explore the world’s environments.">
   <title>Asset Library · The Watchful</title>
   <link rel="icon" href="sigil.svg">
-  <link rel="stylesheet" href="library.css?v=2">
+  <link rel="stylesheet" href="library.css?v=3">
   <script defer src="bundles.js"></script>
-  <script defer src="site-start.js?v=2"></script>
+  <script defer src="site-start.js?v=3"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -48,7 +48,7 @@
       <div class="wrap intro">
         <div class="eyebrow"><span class="thread"></span>The Loom</div>
         <h1>Asset Library</h1>
-        <p>Download models, textures and more for free.<br class="wide"> Your support helps keep the library growing.</p>
+        <p>Download models, textures and more for free.</p>
       </div>
     </div>
     <p class="wrap" role="status" id="loading-library">Loading the library…</p>
@@ -85,7 +85,20 @@
       <div class="results"><div id="status" role="status"></div>
         <a id="bundle" hidden download="The Watchful - Assets.zip"><svg aria-hidden="true"><use href="#down"/></svg><span></span></a>
       </div>
-      <div id="catalog"></div>
+      <div id="catalog">
+        <section id="latest" aria-labelledby="latest-title" hidden>
+          <div class="shelf-heading">
+            <h2 id="latest-title">Latest uploads</h2>
+            <div id="latest-controls" hidden>
+              <button id="latest-prev" aria-label="Previous uploads" aria-controls="latest-list"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+              <button id="latest-next" aria-label="Next uploads" aria-controls="latest-list"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+            </div>
+          </div>
+          <div id="latest-list"></div>
+        </section>
+        <h2 id="more-title" hidden>More from the library</h2>
+        <div id="asset-grid"></div>
+      </div>
       <button id="more" hidden></button>
       <div id="empty" hidden>
         <h2></h2><p></p><button id="reset">Show all assets</button>

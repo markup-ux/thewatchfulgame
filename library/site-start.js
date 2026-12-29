@@ -26,7 +26,7 @@
     checksums.href=URL.createObjectURL(new Blob(lines,{type:'text/plain;charset=utf-8'}))
     checksums.hidden=false
     const main=document.createElement('script')
-    main.src='library.js?v=2'
+    main.src='library.js?v=3'
     await new Promise((resolve,reject)=>{
       main.addEventListener('load',resolve)
       main.addEventListener('error',reject)
