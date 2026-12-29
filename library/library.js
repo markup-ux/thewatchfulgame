@@ -7,6 +7,9 @@ const video = $('movie')
 const audio = $('audio')
 const storageKey = 'watchful:library:saved'
 const onDisk = location.protocol === 'file:'
+const libraryTitle = document.title
+const assetHash = asset => '#asset=' + encodeURIComponent(asset.id)
+const linkedId = () => new URLSearchParams(location.hash.slice(1)).get('asset')
 const pageSize = 24
 const categories = ['Characters','Objects','Equipment','Environments','Wildlife','Animations','Textures','Materials','Effects','Audio','Artwork','Films']
 const saved = new Set()
@@ -95,7 +98,12 @@ function createCard(asset) {
     formats.length > 2 ? asset.files.length+' files' : formats.join(' / ')
   card.querySelector('.meta').textContent = asset.category + ' · ' + meta
   inspect.setAttribute('aria-label','Preview and download '+asset.name+' · '+asset.category)
-  inspect.onclick = () => showDetails(asset)
+  inspect.href = assetHash(asset)
+  inspect.onclick = event => {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    openAsset(asset)
+  }
   setPin(pin,asset)
   pin.onclick = () => {
     const index = Array.from($('catalog').children).indexOf(card)
@@ -134,8 +142,10 @@ for (const name of categories) {
 }
 $('category').onchange = event=>choose(event.target.value)
 function render(append=false) {
+  // The publisher puts each new release first. Keep its order for Newest first.
   const result = models.filter(m => (!savedOnly || saved.has(m.id)) &&
-    (!category || m.category===category) && match(m.text,query.value)).sort(sorters[order.value])
+    (!category || m.category===category) && match(m.text,query.value))
+  if (order.value !== 'newest') result.sort(sorters[order.value])
   $('all').setAttribute('aria-pressed',!savedOnly)
   $('saved').setAttribute('aria-pressed',savedOnly)
   $('total').textContent = models.length
@@ -390,8 +400,42 @@ function filterFiles() {
   $('no-files').hidden = rows.some(row=>!row.hidden)
 }
 $('file-filter').oninput = filterFiles
+function openAsset(asset) {
+  // A related asset replaces the current dialog. Back still returns to the grid.
+  if (dialog.open) history.replaceState(history.state, '', assetHash(asset))
+  else history.pushState({fromLibrary:true}, '', assetHash(asset))
+  showDetails(asset)
+}
+
+let copyTimer
+function resetCopy() {
+  clearTimeout(copyTimer)
+  $('copy-label').textContent='Copy link'
+  $('asset-link').hidden=true
+}
+$('copy-asset').onclick=async()=>{
+  const asset=active
+  const url='https://thewatchfulgame.com/library/'+assetHash(asset)
+  resetCopy()
+  try {
+    await navigator.clipboard.writeText(url)
+    if (!dialog.open || active!==asset) return
+    $('copy-label').textContent='Copied!'
+    copyTimer=setTimeout(resetCopy,2200)
+  } catch {
+    if (!dialog.open || active!==asset) return
+    const field=$('asset-link')
+    field.value=url
+    field.hidden=false
+    field.focus()
+    field.select()
+  }
+}
+
 function showDetails(asset) {
   active=asset
+  resetCopy()
+  document.title=asset.name+' · '+libraryTitle
   stop(video)
   stop(audio)
   $('model-name').textContent = asset.name
@@ -422,7 +466,7 @@ function showDetails(asset) {
     if (related.length) $('related').append(el('h3','Related assets'))
     for (const target of related) {
       const next=el('button',target.name+' ↗')
-      next.onclick=()=>showDetails(target)
+      next.onclick=()=>openAsset(target)
       $('related').append(next)
     }
   }
@@ -460,6 +504,13 @@ $('close').onclick=()=>dialog.close()
 dialog.addEventListener('click',event=>{ if(event.target===dialog)dialog.close() })
 dialog.addEventListener('close',()=>{
   if (dialog.open) return
+  document.title=libraryTitle
+  resetCopy()
+  // A pasted link may have come from another site. Keep those visitors here.
+  if (linkedId()===active?.id) {
+    if (history.state?.fromLibrary) history.back()
+    else history.replaceState(history.state,'',location.pathname+location.search)
+  }
   cancelViewer()
   stop(video)
   stop(audio)
@@ -527,11 +578,13 @@ $('copy-zelle').onclick=async()=>{
   }
 }
 render()
-// A local link can open an asset directly, including in an existing library tab.
 function openLinkedAsset() {
-  const id=new URLSearchParams(location.hash.slice(1)).get('asset')
+  const id=linkedId()
   const target=models.find(m=>m.id===id)
-  if (target) showDetails(target)
+  if (target) {
+    if (!dialog.open || active!==target) showDetails(target)
+  } else if (dialog.open) dialog.close()
 }
+addEventListener('popstate',openLinkedAsset)
 addEventListener('hashchange',openLinkedAsset)
 openLinkedAsset()

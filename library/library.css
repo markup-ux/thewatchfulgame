@@ -111,6 +111,17 @@ video { background: black }
 #angles button { display: flex; gap: 6px; align-items: center; padding: 8px 13px; border-radius: 5px; border: 1px solid transparent; font-size: 14px; color: #c5cdd6 }
 #angles button:is(:hover,[aria-pressed=true]) { color: var(--gold); background: #e8ca8e12; border-color: #e8ca8e70 }
 .info { padding: 42px clamp(26px, 3vw, 44px) 28px; overflow-y: auto }
+.asset-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-block: -9px 0 }
+#copy-asset {
+  color: var(--gold); display: inline-flex; align-items: center; justify-content: center;
+  gap: 7px; font-size: 13px; font-weight: 600; min-height: 36px; min-width: 104px;
+  border: 1px solid #f1cf954a; border-radius: 6px; background: #f1cf9508; white-space: nowrap
+}
+#copy-asset svg { width: 17px; height: 17px }
+#copy-asset:hover, #copy-asset:focus-visible { background: #f1cf9515; border-color: var(--gold) }
+#asset-link { margin-top: 8px; padding: 8px; width: 100%; border: 1px solid #52647b; border-radius: 5px; background: var(--base) }
+@media (min-width: 741px) { .asset-heading { padding-right: 34px } }
+@media (max-width: 740px) { #copy-asset { min-height: 42px } }
 h2 { font: 400 42px/1.2 var(--serif); margin-block: 8px 12px }
 .info p { color: #c2ccd8; font-size: 15px; min-height: 3em }
 dl { display: flex; padding-block: 16px; margin-block: 22px 26px; border-block: 1px solid var(--line) }
