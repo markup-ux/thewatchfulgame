@@ -286,7 +286,7 @@ function openModel(option) {
   statusMessage('Loading 3D model…')
   queued=requestAnimationFrame(async()=>{
     try {
-      viewer = await import('./viewer.js?v=4')
+      viewer = await import('./viewer.js?v=5')
       signal.throwIfAborted()
       await viewer.display(option,signal)
       signal.throwIfAborted()

@@ -13,6 +13,7 @@ const canvas = node('model')
 const loader = new GLTFLoader()
 const scene = new Scene()
 const camera = new PerspectiveCamera(24,1,.001,10000)
+const cameraBounds = new Box3()
 let renderer, current, frame, previousTime
 
 function init() {
@@ -73,6 +74,16 @@ export function clear() {
 function draw(now) {
   frame = 0
   if (!current) return
+  if (current.vehicle) {
+    // Nocturne's paint and door backing are only millimetres apart. Fit the
+    // depth range to the car in camera space, even after panning or zooming.
+    camera.updateMatrixWorld()
+    cameraBounds.copy(current.bounds).applyMatrix4(camera.matrixWorldInverse)
+    const margin = current.scale*.02
+    camera.near = Math.max(current.scale*.002, -cameraBounds.max.z-margin)
+    camera.far = Math.max(current.scale, -cameraBounds.min.z+margin)
+    camera.updateProjectionMatrix()
+  }
   if (current.playing) {
     current.mixer.update(previousTime ? Math.min((now-previousTime)/1000,.1) : 0)
     previousTime = now
@@ -91,9 +102,14 @@ export function resize() {
   renderer.setPixelRatio(window.devicePixelRatio || 1)
   renderer.setSize(w,h,false)
   camera.aspect = w/h
-  camera.near = scale*.002
-  camera.far = scale*30
-  camera.updateProjectionMatrix()
+  if (current.vehicle) {
+    // Switching to or from the cabin moves a door or canopy and resets the view.
+    current.bounds.setFromObject(current.model)
+  } else {
+    camera.near = scale*.002
+    camera.far = scale*30
+    camera.updateProjectionMatrix()
+  }
   const clearance = h<415 ? 1.15 : 1
   const distance = current.vehicle ? current.vehicle.distance(camera.aspect) :
     scale*fit*clearance/Math.min(1,camera.aspect)
@@ -229,7 +245,7 @@ export async function display({url,hero,category,clip,extra,vehicle},signal) {
     controls.addEventListener('change',invalidate)
     controls.rotateSpeed = .78
     controls.screenSpacePanning = true
-    current = {model,controls,url,extra,actions,scale,center,fit,view}
+    current = {model,controls,url,extra,actions,scale,center,bounds,fit,view}
     scene.add(model)
     if (vehicle && window.vehicleUI) {
       current.vehicle = window.vehicleUI.mount({
