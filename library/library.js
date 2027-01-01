@@ -418,6 +418,10 @@ function previewButton(file, label, mode, compact) {
 function fileRow(file,index) {
   const wrapper = el('div',undefined,'source-row')
   wrapper.dataset.text = fileText(file)
+  if (file.scanned===false) {
+    wrapper.append(el('div',file.label+' · Download on hold','held-file'))
+    return wrapper
+  }
   const link = el('a',undefined,'file')
   link.href = file.url + (onDisk?'':'?download')
   if (onDisk) {
@@ -496,6 +500,7 @@ function showDetails(asset) {
   $('files-title').textContent = asset.category==='Vehicles' ? 'Download original' :
     asset.files.length===1 ? 'Download free' : 'Free downloads · '+asset.files.length
   $('downloads').replaceChildren(...asset.files.map(fileRow))
+  window.showScanStatus?.(asset)
   $('file-filter').value=''
   $('file-filter').hidden=asset.files.length<7
   $('no-files').hidden=true
@@ -626,6 +631,11 @@ $('copy-zelle').onclick=async()=>{
 }
 render()
 function openLinkedAsset() {
+  if (location.hash==='#support') {
+    history.replaceState(history.state,'',location.pathname+location.search)
+    if (!support.open) document.querySelector('.support-link').click()
+    return
+  }
   if (location.hash==='#vehicles') {
     if (dialog.open) dialog.close()
     if (category!=='Vehicles' || savedOnly || query.value) {

@@ -10,9 +10,11 @@
       return response.json()
     }
     // These four files ship with the page, independently of the stored collections.
-    const [data,vehicles]=await Promise.all([
+    const reportURL=origin+'/library-scans.json'
+    const [data,vehicles,report]=await Promise.all([
       getCatalog(origin+'/library.json').catch(()=>({models:[],previews:{}})),
-      getCatalog('vehicles.json').catch(()=>[])
+      getCatalog('vehicles.json').catch(()=>[]),
+      getCatalog(reportURL).catch(()=>null)
     ])
     if(!data.previews||!Array.isArray(data.models))throw Error('Invalid catalog')
     const names=new Set(['Nocturne','Redline','Sundog','Bastion'])
@@ -40,6 +42,7 @@
       for (const f of entry.files) {
         paths.push(f.url)
         if(!/^[a-f0-9]{64}$/.test(f.sha256))throw Error('Invalid checksum')
+        if(!sameOrigin.has(f.url)&&!f.url.startsWith(origin+'/files/'+f.sha256+'/'))throw Error('Unexpected file ID')
         sums.set(f.zipPath,f.sha256)
       }
       for (const url of paths.filter(Boolean)) {
@@ -48,11 +51,12 @@
     }
     window.models=data.models
     window.previews=data.previews
+    window.setupFileChecks(data.models,report,reportURL)
     const lines=Array.from(sums,([path,sha])=>sha+'  '+path+'\n').sort()
     checksums.href=URL.createObjectURL(new Blob(lines,{type:'text/plain;charset=utf-8'}))
     checksums.hidden=false
     const main=document.createElement('script')
-    main.src='library.js?v=5'
+    main.src='library.js?v=6'
     await new Promise((resolve,reject)=>{
       main.addEventListener('load',resolve)
       main.addEventListener('error',reject)

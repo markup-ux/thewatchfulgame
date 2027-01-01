@@ -9,13 +9,14 @@
   <title>Asset Library · The Watchful</title>
   <link rel="icon" href="sigil.svg">
   <link rel="stylesheet" href="finish-editor.css">
-  <link rel="stylesheet" href="library.css?v=5">
+  <link rel="stylesheet" href="library.css?v=6">
   <script defer src="paint.js"></script>
   <script defer src="finish-editor.js"></script>
   <script defer src="vehicle-export.js"></script>
   <script defer src="vehicle-ui.js"></script>
-  <script defer src="bundles.js"></script>
-  <script defer src="site-start.js?v=5"></script>
+  <script defer src="bundles.js?v=6"></script>
+  <script defer src="download-safety.js?v=6"></script>
+  <script defer src="site-start.js?v=6"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -31,6 +32,7 @@
     <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
     <symbol id="sort" viewBox="0 0 24 24"><path d="M3 6h18M3 12h12M3 18h6"/></symbol>
     <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 13 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 5-7 10-10 13Z"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.8 5v6.2c0 5.1 4.6 9 8.2 10.8 3.6-1.8 8.2-5.7 8.2-10.8V5Z"/><path d="m8 11.5 2.8 2.8 5.6-6"/></symbol>
   </svg>
   <a class="skip" href="#models">Skip to assets</a>
   <header>
@@ -55,10 +57,11 @@
           <div class="eyebrow"><span class="thread"></span>The Loom</div>
           <h1>Asset Library</h1>
           <p>Download models, textures and more for free.</p>
+          <button class="scan-link" id="verify-library" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#shield"/></svg><span>Malware scans</span><b>Verify a file</b></button>
         </div>
         <a class="commission" id="request-asset" href="https://the-watchful-asset-library.aridlatte34.chatgpt.site/commissions/" target="_top" referrerpolicy="no-referrer">
           <strong>Request an asset</strong>
-          <span>Paid, private commissions for 3D models, music, sound effects and more.</span>
+          <span>Free, private requests for models, music, sound effects and more. Donations are optional.</span>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
       </div>
@@ -130,6 +133,32 @@
     </section>
   </main>
   <footer class="wrap"><span>The Watchful &nbsp; / &nbsp; Asset Library</span><a id="everything" hidden download="The Watchful - Assets.zip"></a><a id="checksums" hidden download="checksums.sha256">File checksums</a><a href="#top">Back to top ↑</a></footer>
+  <dialog id="scan-dialog" aria-labelledby="scan-title">
+    <div class="scan-content">
+      <button class="circle" id="scan-close" aria-label="Close file verification" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+      <div class="eyebrow">Download safety</div>
+      <h2 id="scan-title">Verify a file</h2>
+      <div class="scan-summary">
+        <svg aria-hidden="true"><use href="#shield"/></svg>
+        <div><strong id="scan-result"></strong><p id="scan-when"></p><p id="scan-engine"></p></div>
+      </div>
+      <div id="scan-record" hidden>
+        <label for="scan-choice">Original file</label>
+        <select id="scan-choice"></select>
+        <div class="hash-heading"><span>Expected SHA-256</span><button id="copy-hash">Copy hash</button></div>
+        <code id="scan-digest"></code>
+      </div>
+      <div id="scan-picker">
+        <p id="scan-description">Choose a downloaded original to compare its SHA-256 checksum with the scanned files. Your file stays on this device.</p>
+        <label class="choose-file"><input type="file" id="scan-file" aria-describedby="scan-description">Choose a file</label>
+        <progress id="scan-progress" aria-label="Checking file" max="100" hidden></progress>
+        <p id="scan-match" role="status" aria-live="polite"></p>
+      </div>
+      <p class="scan-note">Extract collection ZIPs to check the individual files. Browser-made ZIPs and custom vehicle exports have no scan record.</p>
+      <p class="scan-note">A match confirms the file is unchanged. Scans can miss threats. Use your own antivirus before opening unfamiliar files.</p>
+      <a id="scan-report" target="_blank" rel="noopener noreferrer">View scan report (JSON)</a>
+    </div>
+  </dialog>
   <template id="card">
     <article>
       <a class="inspect" aria-haspopup="dialog">
@@ -213,7 +242,8 @@
           <h3 id="files-title">Free downloads</h3>
           <button class="support-link" aria-haspopup="dialog" aria-controls="support"><svg aria-hidden="true"><use href="#heart"/></svg>Support development</button>
         </div>
-        <input id="file-filter" type="search" aria-label="Filter downloads" placeholder="Find a file in this set" hidden>
+          <button class="scan-link" id="verify-asset" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#shield"/></svg><span></span><b>Verify</b></button>
+          <input id="file-filter" type="search" aria-label="Filter downloads" placeholder="Find a file in this set" hidden>
         <div id="downloads"></div>
         <p id="no-files" hidden>No matching files in this set.</p>
         <p class="terms">Gifts are optional. No additional reuse license is granted with this download.</p>
@@ -230,7 +260,7 @@
     <section>
       <div class="eyebrow"><span class="thread"></span>The Watchful</div>
       <h2 id="support-title">Support development</h2>
-      <p id="support-copy">Every download is free. Your gift helps pay for hosting and gives me time to build new assets for the community.</p>
+      <p id="support-copy">Downloads and requests are free. Optional gifts help cover hosting and give me time to make more assets. Donating doesn’t affect which requests I take on.</p>
       <form id="gift" action="https://www.paypal.com/donate" method="post" target="_blank" rel="noopener noreferrer">
         <input type="hidden" name="business" value="mrwilson27@gmail.com">
         <input type="hidden" name="currency_code" value="USD">

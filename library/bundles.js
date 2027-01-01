@@ -70,6 +70,7 @@
     let total = 0
     for (const entry of entries) {
       for (const file of entry.files) {
+        if (file.scanned!==true) return
         const {zipPath,bytes,crc32} = file
         if (!zipPath || !Number.isSafeInteger(bytes) || bytes < 0 ||
             !Number.isInteger(crc32) || crc32 < 0 || crc32 > 0xffffffff) return
@@ -83,6 +84,7 @@
     links.add(link)
     const caption = link.querySelector('span') || link
     caption.textContent = label+' · '+humanSize(total)+' ZIP'
+    link.title = 'Originals scanned with Microsoft Defender. Your browser builds the ZIP.'
     link.hidden = false
     link.removeAttribute('download')
     link.setAttribute('href','#')
