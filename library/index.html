@@ -8,9 +8,14 @@
   <meta name="description" content="Browse and download free 3D assets from The Watchful. Rotate models and explore the world’s environments.">
   <title>Asset Library · The Watchful</title>
   <link rel="icon" href="sigil.svg">
-  <link rel="stylesheet" href="library.css?v=3">
+  <link rel="stylesheet" href="finish-editor.css">
+  <link rel="stylesheet" href="library.css?v=4">
+  <script defer src="paint.js"></script>
+  <script defer src="finish-editor.js"></script>
+  <script defer src="vehicle-export.js"></script>
+  <script defer src="vehicle-ui.js"></script>
   <script defer src="bundles.js"></script>
-  <script defer src="site-start.js?v=3"></script>
+  <script defer src="site-start.js?v=4"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -175,6 +180,24 @@
         <h2 id="model-name"></h2>
         <p id="description"></p>
         <dl id="stats"></dl>
+        <div id="vehicle-tools" hidden>
+          <button id="vehicle-customize" type="button" aria-controls="finishEditor" aria-haspopup="dialog">
+            <span id="vehicle-palette" aria-hidden="true"></span>
+            Customize colors
+            <svg aria-hidden="true"><use href="#chevron"/></svg>
+          </button>
+          <div id="vehicle-export">
+            <div role="group" aria-label="Download the vehicle in the current colors">
+              <button id="vehicle-glb" type="button" aria-label="Download custom GLB">
+                <svg aria-hidden="true"><use href="#down"/></svg>Custom GLB
+              </button>
+              <button id="vehicle-zip" type="button" aria-label="Download custom ZIP with GLB and color configuration">
+                <svg aria-hidden="true"><use href="#down"/></svg>ZIP + config
+              </button>
+            </div>
+            <div id="vehicle-notice" role="status"></div>
+          </div>
+        </div>
         <div class="download-heading">
           <h3 id="files-title">Free downloads</h3>
           <button class="support-link" aria-haspopup="dialog" aria-controls="support"><svg aria-hidden="true"><use href="#heart"/></svg>Support development</button>

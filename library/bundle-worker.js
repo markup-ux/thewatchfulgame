@@ -35,8 +35,11 @@ async function readSelection(request) {
   const files = new Map()
   for (const {url, bytes, crc32, zipPath} of input) {
     const target = new URL(url)
-    requireValid(target.origin === assetHost && url === assetHost + target.pathname &&
-      /^\/files\/[a-f0-9]{64}\/[^/]+$/.test(target.pathname))
+    const hosted = target.origin === assetHost && url === assetHost + target.pathname &&
+      /^\/files\/[a-f0-9]{64}\/[^/]+$/.test(target.pathname)
+    const vehicle = url === self.location.origin + target.pathname &&
+      /^\/library\/vehicles\/(Nocturne|Redline|Sundog|Bastion)\.glb$/.test(target.pathname)
+    requireValid(hosted || vehicle)
     const leaf = decodeURIComponent(target.pathname.split('/').pop())
     requireValid(!/[\\/\x00-\x1f]/.test(leaf))
     requireValid(Number.isSafeInteger(bytes) && bytes >= 0 &&

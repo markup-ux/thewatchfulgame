@@ -6,6 +6,7 @@ import {
 import { GLTFLoader } from './three/GLTFLoader.js'
 import { OrbitControls } from './three/OrbitControls.js'
 import { RoomEnvironment } from './three/RoomEnvironment.js'
+import * as THREE from './three/three.module.min.js'
 
 const node = id => document.getElementById(id)
 const canvas = node('model')
@@ -59,6 +60,7 @@ export function clear() {
   frame = previousTime = 0
   if (!current) return
   const {controls,mixer,model} = current
+  current.vehicle?.dispose()
   current = null
   controls.dispose()
   mixer?.stopAllAction()
@@ -93,7 +95,8 @@ export function resize() {
   camera.far = scale*30
   camera.updateProjectionMatrix()
   const clearance = h<415 ? 1.15 : 1
-  const distance = scale*fit*clearance/Math.min(1,camera.aspect)
+  const distance = current.vehicle ? current.vehicle.distance(camera.aspect) :
+    scale*fit*clearance/Math.min(1,camera.aspect)
   // Preserve a manually chosen angle on resize and recalculate the home view.
   controls.minDistance = scale*.035
   controls.maxDistance = distance*5
@@ -145,7 +148,8 @@ async function read(url,signal) {
   const gltf = await loader.parseAsync(bytes,'')
   if (signal.aborted) dispose(gltf.scene)
   signal.throwIfAborted()
-  return gltf
+  // Retain the exact downloaded bytes only for the active vehicle exporter.
+  return {scene:gltf.scene,animations:gltf.animations,bytes}
 }
 
 function styleModel(model,hero) {
@@ -184,14 +188,14 @@ function animate(index) {
 }
 
 // Reuse the rig and keep the user's camera position when switching actions.
-export async function display({url,hero,category,clip,extra},signal) {
+export async function display({url,hero,category,clip,extra,vehicle},signal) {
   init()
   if (current?.url===url && current.extra===extra && current.mixer && clip!=null) {
     animate(clip)
     return
   }
   clear()
-  const {scene:model,animations} = await read(url,signal)
+  const {scene:model,animations,bytes} = await read(url,signal)
   try {
     let actions = animations
     if (extra) {
@@ -227,6 +231,16 @@ export async function display({url,hero,category,clip,extra},signal) {
     controls.screenSpacePanning = true
     current = {model,controls,url,extra,actions,scale,center,fit,view}
     scene.add(model)
+    if (vehicle && window.vehicleUI) {
+      current.vehicle = window.vehicleUI.mount({
+        name:vehicle, source:bytes, THREE, model, dimensions, center, view, invalidate,
+        resetView() {
+          // Recompute home from the selected angle and the live gallery size.
+          current.distance = 0
+          resize()
+        }
+      })
+    }
     node('motion-toggle').hidden = clip==null
     canvas.setAttribute('aria-label', (hero || node('model-name').textContent)+' in 3D')
     if (clip!=null) {

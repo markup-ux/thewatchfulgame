@@ -14,7 +14,7 @@ const pageSize = 24
 const latestCount = 7
 const latestList = $('latest-list')
 const grid = $('asset-grid')
-const categories = ['Characters','Objects','Equipment','Environments','Wildlife','Animations','Textures','Materials','Effects','Audio','Artwork','Films']
+const categories = ['Characters','Vehicles','Objects','Equipment','Environments','Wildlife','Animations','Textures','Materials','Effects','Audio','Artwork','Films']
 const saved = new Set()
 let savedOnly = false
 let category = ''
@@ -128,6 +128,9 @@ function createCard(asset) {
 
 function choose(value) {
   category = value
+  const vehicles = value==='Vehicles' && !savedOnly && !query.value.trim()
+  if (vehicles && location.hash!=='#vehicles') history.replaceState(history.state,'','#vehicles')
+  else if (!vehicles && location.hash==='#vehicles') history.replaceState(history.state,'',location.pathname+location.search)
   limit = pageSize
   render()
 }
@@ -248,7 +251,8 @@ function modelOptions(asset) {
       return {category,hero,clip,extra,url:glbs(rig)[0].url,label}
     })
   }
-  return glbs(asset).map(({url,label})=>({category,url,label,hero:category==='Characters' ? parent : null}))
+  return glbs(asset).map(({url,label})=>({category,url,label,hero:category==='Characters' ? parent : null,
+    vehicle:category==='Vehicles' ? asset.name : null}))
 }
 function mediaName(url,index) {
   if (active.category==='Animations') return active.files[index+1].label
@@ -276,7 +280,7 @@ function openModel(option) {
   statusMessage('Loading 3D model…')
   queued=requestAnimationFrame(async()=>{
     try {
-      viewer = await import('./viewer.js')
+      viewer = await import('./viewer.js?v=4')
       signal.throwIfAborted()
       await viewer.display(option,signal)
       signal.throwIfAborted()
@@ -374,17 +378,18 @@ function setViews(asset) {
     const matched=asset.files.slice(1).findIndex(f=>match(fileText(f),query.value))
     if (matched>=0 && media[matched]) item=matched
   }
-  const names=asset.studio ? ['Still','In context'] : asset.character ? ['Portrait','Full','Back'] :
+  const vehicle=asset.category==='Vehicles'
+  const names=vehicle ? ['Studio','Rear'] : asset.studio ? ['Still','In context'] : asset.character ? ['Portrait','Full','Back'] :
     asset.category==='Environments' ? ['Original'] : ['Image','In game']
   angles.replaceChildren()
   if (options.length) {
-    const button=previewButton('3d','3D','3d')
-    button.setAttribute('aria-label','Rotate in 3D')
-    button.title='Rotate in 3D'
+    const button=previewButton('3d',vehicle?'3D + colors':'3D','3d')
+    button.title=vehicle?'Rotate in 3D and customize colors':'Rotate in 3D'
+    button.setAttribute('aria-label',button.title)
     angles.append(button)
   }
   if (media.length) {
-    const label=asset.category==='Environments' ? 'Area' : asset.category==='Animations' ? 'Video' : 'Effects'
+    const label=vehicle?'Video':asset.category==='Environments' ? 'Area' : asset.category==='Animations' ? 'Video' : 'Effects'
     const button=el('button',label)
     button.dataset.preview='media'
     button.onclick=()=>{mode3D=false;choosePreview(item,button)}
@@ -482,7 +487,8 @@ function showDetails(asset) {
     return pair
   }))
   setViews(asset)
-  $('files-title').textContent = asset.files.length===1 ? 'Download free' : 'Free downloads · '+asset.files.length
+  $('files-title').textContent = asset.category==='Vehicles' ? 'Download original' :
+    asset.files.length===1 ? 'Download free' : 'Free downloads · '+asset.files.length
   $('downloads').replaceChildren(...asset.files.map(fileRow))
   $('file-filter').value=''
   $('file-filter').hidden=asset.files.length<7
@@ -504,7 +510,8 @@ function showDetails(asset) {
       $('related').append(next)
     }
   }
-  if (asset.audio) preview(asset.audio,asset.files.find(f=>f.url===asset.audio)?.label||asset.name,'audio')
+  if (asset.category==='Vehicles' && options.length && !onDisk) preview('3d',asset.name,'3d')
+  else if (asset.audio) preview(asset.audio,asset.files.find(f=>f.url===asset.audio)?.label||asset.name,'audio')
   else if (media[item]) {
     mode3D=false
     choosePreview(item)
@@ -613,6 +620,15 @@ $('copy-zelle').onclick=async()=>{
 }
 render()
 function openLinkedAsset() {
+  if (location.hash==='#vehicles') {
+    if (dialog.open) dialog.close()
+    if (category!=='Vehicles' || savedOnly || query.value) {
+      savedOnly=false
+      query.value=''
+      choose('Vehicles')
+    }
+    return
+  }
   const id=linkedId()
   const target=models.find(m=>m.id===id)
   if (target) {

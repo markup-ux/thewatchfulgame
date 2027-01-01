@@ -1,0 +1,122 @@
+[
+  {
+    "id": "Vehicles/Nocturne",
+    "name": "Nocturne",
+    "category": "Vehicles",
+    "parent": "Motor Pool",
+    "description": "A long wheelbase and sculpted doors sit between wide fenders. Two hinged doors open onto a four-seat cabin.",
+    "keywords": "car vehicle drive wheels paint colors custom GLB Luxury SUV",
+    "views": [
+      "vehicles/Nocturne-front.png",
+      "vehicles/Nocturne-rear.png"
+    ],
+    "studio": true,
+    "files": [
+      {
+        "url": "vehicles/Nocturne.glb",
+        "bytes": 11729564,
+        "sha256": "8d428f729fd11fedc3b0660ab6b7d9bac28fcdbad1187a704c012844c0600da0",
+        "name": "Nocturne.glb",
+        "ext": "GLB",
+        "label": "Factory colors",
+        "crc32": 2676962948,
+        "zipPath": "Vehicles/Nocturne.glb"
+      }
+    ],
+    "stats": {
+      "Length": "6.61 m",
+      "Triangles": "385,338",
+      "Color controls": 7
+    }
+  },
+  {
+    "id": "Vehicles/Redline",
+    "name": "Redline",
+    "category": "Vehicles",
+    "parent": "Motor Pool",
+    "description": "A low canopy, blade nose and exposed wheels frame this racer. The rim LEDs have their own color control.",
+    "keywords": "car vehicle drive wheels paint colors custom GLB Blade racer",
+    "views": [
+      "vehicles/Redline-front.png",
+      "vehicles/Redline-rear.png"
+    ],
+    "studio": true,
+    "files": [
+      {
+        "url": "vehicles/Redline.glb",
+        "bytes": 7980980,
+        "sha256": "d8055b0a8e3ff0537e6e1e4f4621e9ad099c42585c74463aa2cc0d211820359e",
+        "name": "Redline.glb",
+        "ext": "GLB",
+        "label": "Factory colors",
+        "crc32": 2985052248,
+        "zipPath": "Vehicles/Redline.glb"
+      }
+    ],
+    "stats": {
+      "Length": "5.83 m",
+      "Triangles": "159,966",
+      "Color controls": 8
+    }
+  },
+  {
+    "id": "Vehicles/Sundog",
+    "name": "Sundog",
+    "category": "Vehicles",
+    "parent": "Motor Pool",
+    "description": "Exposed suspension, a recovery winch and paired cooling fans give the buggy its trail-ready silhouette.",
+    "keywords": "car vehicle drive wheels paint colors custom GLB Off-road buggy",
+    "views": [
+      "vehicles/Sundog-front.png",
+      "vehicles/Sundog-rear.png"
+    ],
+    "studio": true,
+    "files": [
+      {
+        "url": "vehicles/Sundog.glb",
+        "bytes": 6672752,
+        "sha256": "df821f4fb381708c4a07f193cb99c7f0a1da2fb264b9cf8b13ec8252b5afb2ea",
+        "name": "Sundog.glb",
+        "ext": "GLB",
+        "label": "Factory colors",
+        "crc32": 1749013514,
+        "zipPath": "Vehicles/Sundog.glb"
+      }
+    ],
+    "stats": {
+      "Length": "5.90 m",
+      "Triangles": "146,076",
+      "Color controls": 7
+    }
+  },
+  {
+    "id": "Vehicles/Bastion",
+    "name": "Bastion",
+    "category": "Vehicles",
+    "parent": "Motor Pool",
+    "description": "Layered armor wraps the cabin. Vented body panels, twin exhausts and a broad crash beam finish the rear.",
+    "keywords": "car vehicle drive wheels paint colors custom GLB Armored coupe",
+    "views": [
+      "vehicles/Bastion-front.png",
+      "vehicles/Bastion-rear.png"
+    ],
+    "studio": true,
+    "files": [
+      {
+        "url": "vehicles/Bastion.glb",
+        "bytes": 7340824,
+        "sha256": "78b8e2236f3549b6cb7682d6fac73eee71e6604cd3a3ada9811a7d913f809148",
+        "name": "Bastion.glb",
+        "ext": "GLB",
+        "label": "Factory colors",
+        "crc32": 778923397,
+        "zipPath": "Vehicles/Bastion.glb"
+      }
+    ],
+    "stats": {
+      "Length": "6.49 m",
+      "Triangles": "157,714",
+      "Color controls": 7
+    }
+  }
+]

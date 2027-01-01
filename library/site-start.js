@@ -4,10 +4,36 @@
   const message = document.getElementById('loading-library')
   const checksums=document.getElementById('checksums')
   try {
-    const response=await fetch(origin+'/library.json',{cache:'no-store',credentials:'omit',redirect:'error'})
-    if (!response.ok) throw Error('Asset index unavailable')
-    const data=await response.json()
-    if (!data.models?.length || !data.previews) throw Error('No published entries')
+    async function getCatalog(url){
+      const response=await fetch(url,{cache:'no-store',credentials:'omit',redirect:'error'})
+      if(!response.ok)throw Error('Asset index unavailable')
+      return response.json()
+    }
+    // These four files ship with the page, independently of the stored collections.
+    const [data,vehicles]=await Promise.all([
+      getCatalog(origin+'/library.json').catch(()=>({models:[],previews:{}})),
+      getCatalog('vehicles.json').catch(()=>[])
+    ])
+    if(!data.previews||!Array.isArray(data.models))throw Error('Invalid catalog')
+    const names=new Set(['Nocturne','Redline','Sundog','Bastion'])
+    const sameOrigin=new Set()
+    for(const car of vehicles){
+      if(!names.delete(car.name)||car.id!=='Vehicles/'+car.name||car.category!=='Vehicles'||
+        car.files.length!==1||car.files[0].url!=='vehicles/'+car.name+'.glb'||
+        car.views.length!==2||car.views[0]!=='vehicles/'+car.name+'-front.png'||
+        car.views[1]!=='vehicles/'+car.name+'-rear.png')throw Error('Invalid vehicle card')
+      const local=path=>{
+        const url=new URL(path,location.origin+'/library/').href
+        sameOrigin.add(url)
+        return url
+      }
+      car.files[0].url=local(car.files[0].url)
+      car.views=car.views.map(local)
+    }
+    const ids=new Set(vehicles.map(m=>m.id))
+    const partial=!data.models.length||!vehicles.length
+    data.models=vehicles.concat(data.models.filter(m=>!ids.has(m.id)))
+    if (!data.models.length) throw Error('No published entries')
     const sums=new Map()
     for(const entry of data.models) {
       const paths=[...entry.views,entry.film,entry.audio,...(data.previews[entry.id]||[])]
@@ -17,7 +43,7 @@
         sums.set(f.zipPath,f.sha256)
       }
       for (const url of paths.filter(Boolean)) {
-        if(!url.startsWith(origin+'/files/'))throw Error('Unexpected asset source')
+        if(!sameOrigin.has(url)&&!url.startsWith(origin+'/files/'))throw Error('Unexpected asset source')
       }
     }
     window.models=data.models
@@ -26,13 +52,14 @@
     checksums.href=URL.createObjectURL(new Blob(lines,{type:'text/plain;charset=utf-8'}))
     checksums.hidden=false
     const main=document.createElement('script')
-    main.src='library.js?v=3'
+    main.src='library.js?v=4'
     await new Promise((resolve,reject)=>{
       main.addEventListener('load',resolve)
       main.addEventListener('error',reject)
       document.head.append(main)
     })
-    message.hidden=true
+    if(partial)message.textContent='Some collections are unavailable. Reload to try again.'
+    else message.hidden=true
     document.querySelector('#models').removeAttribute('inert')
   } catch {
     message.textContent='The library couldn’t load. '

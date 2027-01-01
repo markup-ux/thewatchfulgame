@@ -498,5 +498,63 @@ nav .support-link { min-height: 46px }
   #more-title { margin-block: 24px 12px }
 }
 
+/* Vehicle finishes use the live model viewport and the details panel.
+   Keep the catalogue's original file link separate from local exports. */
+#vehicle-tools { margin: -4px 0 26px }
+#vehicle-customize, #details #vehicle-export button {
+  display: flex; justify-content: center; align-items: center; gap: 8px;
+  min-height: 43px; padding: 8px 12px; border-radius: 6px; cursor: pointer;
+  font: 600 14px/1.25 'Segoe UI',system-ui,sans-serif
+}
+#vehicle-customize {
+  width: 100%; border: 1px solid #eed193; color: var(--gold);
+  background: linear-gradient(102deg,#f1cf951c,#f1cf9509)
+}
+#vehicle-customize:hover { background-color: #f1cf9517 }
+#vehicle-customize svg { width: 16px; margin-left: auto; transform: rotate(-90deg) }
+#vehicle-palette { display: flex; align-items: center; padding-right: 3px }
+#vehicle-palette i { width: 17px; height: 17px; border-radius: 50%; border: 1px solid #ede8dcb8; box-shadow: 0 0 0 1px #101923 }
+#vehicle-palette i+i { margin-left: -4px }
+#vehicle-export [role="group"] { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px }
+#details #vehicle-export button { border: 1px solid #3a4656; background: #192536; color: var(--paper) }
+#details #vehicle-export button:hover { border-color: var(--gold); background: #1e2d41 }
+#vehicle-export svg { width: 17px; height: 17px; color: var(--gold) }
+#vehicle-notice:not(:empty) { margin-top: 7px; color: var(--gold); font-size: 13px; overflow-wrap: anywhere }
+#details.vehicle-editing :is(.info,#close,.preview-options), #feActions[hidden] ~ #vehicle-export { display: none }
+#details.vehicle-editing .split { grid-template-columns: minmax(0,1fr) minmax(330px,46%); grid-template-rows: minmax(0,1fr) }
+#details.vehicle-editing .gallery { grid-template-rows: minmax(0,1fr); min-height: 0 }
+#details #finishEditor {
+  position: static; transform: none; z-index: auto; width: auto; min-width: 0;
+  max-height: 100%; border: 0; border-radius: 0; box-shadow: none; background: var(--panel);
+  padding: clamp(13px,2.4vw,26px); --gold:#f1cf95; --space:12px
+}
+#details #finishEditor #feTitle { font: 400 31px/1.2 var(--serif); color: var(--paper) }
+#details #finishEditor .feAngles { background: var(--base) }
+#details #finishEditor .feAngles button[aria-pressed=true] { background: #24364c }
+#details #finishEditor #vehicle-export { margin-top: var(--space); padding-top: 3px; border-top: 1px solid #344153 }
+@media (max-width: 740px) and (orientation:portrait), (max-width: 519px) {
+  #details.vehicle-editing .split {
+    display: grid; grid-template-columns: minmax(0,1fr);
+    grid-template-rows: minmax(0,1fr) minmax(0,min(59dvh,454px)); height: min(92dvh,864px)
+  }
+  #details #finishEditor { padding: 12px 14px; --space:8px; --row:35px; --dot:27px }
+  #details #finishEditor #feTitle { font-size: 25px }
+}
+@media (min-width:520px) and (max-width:740px) and (orientation:landscape) {
+  #details.vehicle-editing .split { display: grid; height: 92dvh; grid-template-columns: minmax(0,1fr) 299px }
+}
+@media (max-height: 660px), (max-width: 380px) {
+  #details #finishEditor { padding: 8px 10px; --space:6px; --row:32px; --dot:24px }
+  #details #finishEditor #feTitle { font-size: 22px }
+  #details #vehicle-export button { font-size: 13px; min-height: 38px; padding-inline: 5px; gap: 5px }
+}
+@media (max-height:420px) and (orientation:landscape) {
+  #details #finishEditor { --space:4px; --row:31px; padding-block:4px }
+  #details #finishEditor #feCancel { height:31px; width:31px }
+  #details #finishEditor #vehicle-export { padding-top:0 }
+  #details #finishEditor #vehicle-export [role="group"] { margin-top:5px }
+  #details.vehicle-editing #drag-hint { display:none }
+}
+
 #loading-library { padding: 1.5rem 0; color: var(--gold) }
 #models[inert] { display: none }
