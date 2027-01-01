@@ -168,9 +168,23 @@ async function read(url,signal) {
   return {scene:gltf.scene,animations:gltf.animations,bytes}
 }
 
-function styleModel(model,hero) {
+// These details share a plane with the backing even at full depth precision.
+// Bias only their preview materials, leaving the GLB and custom exports intact.
+const raisedDetails = new Map([
+  ['Redline', new Set(['Woven composite', 'Intake blackout', 'Polished blade'])],
+  ['Sundog', new Set(['Buggy / Brushed nickel', 'Buggy / Exposed primer', 'Buggy / Sunlit edges'])]
+])
+
+function styleModel(model,hero,vehicle) {
+  const details = raisedDetails.get(vehicle)
   model.traverse(o => {
     if (o.isSkinnedMesh) o.frustumCulled = false
+    if (details?.has(o.material?.name)) {
+      // Keep flush trim, fasteners and scuffs stable at grazing angles.
+      o.material.polygonOffset = true
+      o.material.polygonOffsetFactor = -.01
+      o.material.polygonOffsetUnits = -4
+    }
     if (hero === 'Kaden Wells') {
       const key = o.name.toLowerCase().replace(/[^a-z]/g,'')
       if (['eclipse','resistance','solstice'].includes(o.userData.Wardrobe)) {
@@ -223,7 +237,7 @@ export async function display({url,hero,category,clip,extra,vehicle},signal) {
       dispose(source.scene)
     }
     signal.throwIfAborted()
-    styleModel(model,hero)
+    styleModel(model,hero,vehicle)
     const bounds = new Box3().setFromObject(model)
     const center = bounds.getCenter(new Vector3())
     const dimensions = bounds.getSize(new Vector3())
