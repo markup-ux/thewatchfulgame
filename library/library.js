@@ -204,6 +204,12 @@ function render(append=false) {
   $('empty').hidden = count>0
   if (!count) {
     const noPins = savedOnly && !saved.size
+    const request = $('request-missing')
+    request.hidden = noPins
+    if (!noPins) {
+      const term = query.value.trim()
+      request.href = $('request-asset').href + (term ? '#q=' + encodeURIComponent(term) : '')
+    }
     $('empty').querySelector('h2').textContent = noPins ? 'No saved assets yet' : 'No matching assets'
     $('empty').querySelector('p').textContent = noPins ?
       'Use the bookmark on an asset to save it in this browser.' : 'Try another name or clear your filters.'

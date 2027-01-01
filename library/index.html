@@ -9,13 +9,13 @@
   <title>Asset Library · The Watchful</title>
   <link rel="icon" href="sigil.svg">
   <link rel="stylesheet" href="finish-editor.css">
-  <link rel="stylesheet" href="library.css?v=4">
+  <link rel="stylesheet" href="library.css?v=5">
   <script defer src="paint.js"></script>
   <script defer src="finish-editor.js"></script>
   <script defer src="vehicle-export.js"></script>
   <script defer src="vehicle-ui.js"></script>
   <script defer src="bundles.js"></script>
-  <script defer src="site-start.js?v=4"></script>
+  <script defer src="site-start.js?v=5"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -51,9 +51,16 @@
   <main>
     <div class="banner">
       <div class="wrap intro">
-        <div class="eyebrow"><span class="thread"></span>The Loom</div>
-        <h1>Asset Library</h1>
-        <p>Download models, textures and more for free.</p>
+        <div>
+          <div class="eyebrow"><span class="thread"></span>The Loom</div>
+          <h1>Asset Library</h1>
+          <p>Download models, textures and more for free.</p>
+        </div>
+        <a class="commission" id="request-asset" href="https://the-watchful-asset-library.aridlatte34.chatgpt.site/commissions/" target="_top" referrerpolicy="no-referrer">
+          <strong>Request an asset</strong>
+          <span>Paid, private commissions for 3D models, music, sound effects and more.</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
       </div>
     </div>
     <p class="wrap" role="status" id="loading-library">Loading the library…</p>
@@ -106,7 +113,11 @@
       </div>
       <button id="more" hidden></button>
       <div id="empty" hidden>
-        <h2></h2><p></p><button id="reset">Show all assets</button>
+        <h2></h2><p></p>
+        <div class="empty-actions">
+          <button id="reset">Show all assets</button>
+          <a id="request-missing" target="_top" referrerpolicy="no-referrer" hidden>Request an asset</a>
+        </div>
       </div>
       <noscript>Enable JavaScript to browse the library.</noscript>
     </section>
