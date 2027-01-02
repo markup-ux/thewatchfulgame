@@ -162,8 +162,16 @@ async function read(url,signal) {
   const bytes = await response.arrayBuffer()
   signal.throwIfAborted()
   const gltf = await loader.parseAsync(bytes,'')
-  if (signal.aborted) dispose(gltf.scene)
-  signal.throwIfAborted()
+  try {
+    signal.throwIfAborted()
+    if (gltf.scene.children[0]?.name==='Auric') {
+      await prepareAuricFinish(gltf,THREE)
+      signal.throwIfAborted()
+    }
+  } catch (error) {
+    dispose(gltf.scene)
+    throw error
+  }
   // Retain the exact downloaded bytes only for the active vehicle exporter.
   return {scene:gltf.scene,animations:gltf.animations,bytes}
 }
@@ -253,7 +261,9 @@ export async function display({url,hero,category,clip,extra,vehicle},signal) {
     // Wide, deep areas need extra space around their corners at oblique angles.
     const fit = hero ? (clip!=null ? 2.95 : 2.68) :
       ({Materials:2.62,Environments:3.45,Objects:3.19,Wildlife:3.22})[category] || 2.85
-    renderer.toneMapping = category==='Environments' ? NeutralToneMapping : NoToneMapping
+    const meridian = vehicle==='Auric'||vehicle==='Selene'
+    renderer.toneMapping = meridian ? THREE.AgXToneMapping :
+      category==='Environments' ? NeutralToneMapping : NoToneMapping
     renderer.toneMappingExposure = category==='Environments' ? .72 : 1
     const controls = new OrbitControls(camera,canvas)
     controls.addEventListener('change',invalidate)

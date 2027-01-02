@@ -3,7 +3,21 @@
 function createVehiclePaint(root,id){
   // Exact GLB material names. The first available finish in each list is the
   // reference swatch. Keep glazing, tyres, brakes and instrument panels out.
+  const coachwork={
+    body:['Coachwork'],trim:['Frame'],accent:['Accent'],
+    headlights:['Projector'],taillights:['Stop lamp']
+  }
   const groups={
+    amaranth:coachwork,
+    selene:coachwork,
+    auric:{...coachwork,body:['Coachwork','Deep enamel'],interior:['Upholstery','Side bolsters','Steering grip']},
+    aureole:{...coachwork,wheelLights:['Turbine']},
+    citrine:{
+      ...coachwork,body:['Coachwork','Canyon lower panels'],trim:['Frame','Metallic belt'],
+      headlights:['Projector','Shoulder lights'],taillights:['Stop lamp','Perimeter light'],
+      interior:['Upholstery','Side bolsters','Steering grip','Carbon black hide','Suede grip']
+    },
+    nautilus:{...coachwork,body:['Coachwork','Deep enamel']},
     red:{
       body:['Obsidian lacquer','Graphite enamel'],
       trim:['Satin armour','Woven composite'],
@@ -37,9 +51,9 @@ function createVehiclePaint(root,id){
     }
   }
   const labels={body:'Body',trim:'Trim',accent:'Accents',wheels:'Wheels',wheelLights:'Rim LEDs',
-    headlights:'Headlights',taillights:'Taillights',interior:'Interior'}
+    headlights:'Headlights',taillights:'Taillights',interior:['nautilus','auric'].includes(id)?'Saddle':'Interior'}
   if(!Object.prototype.hasOwnProperty.call(groups,id))return {parts:[],apply(){}}
-  const finishes=groups[id]
+  const finishes={...groups[id]}
   if(!finishes.interior)finishes.interior=['Upholstery','Side bolsters','Headlining','Cabin seams','Steering grip']
   finishes.wheels=id==='suv'?['Touring / Piano black','Black chrome','Brushed palladium','Inset graphite']:
     ['Black oxide','Black chrome','Steel rings','Bead / bright edge']
@@ -53,10 +67,15 @@ function createVehiclePaint(root,id){
   }))
   function assign(source,wheel){
     if(!source?.color)return source
+    // The quad's enamel shoes rotate with its rear wheels. Keep that enamel
+    // and the matching hub ornaments linked to the body and accent swatches.
+    if(wheel&&['Coachwork','Accent'].includes(source.name))wheel=false
     const set=sets.find(g=>g.wheel===wheel&&finishes[g.key].includes(source.name))
     if(!set)return source
     if(!set.materials.has(source)){
       const material=source.clone()
+      // Three does not copy compile hooks when cloning a paint swatch.
+      if(source.roughnessMap?.userData?.burnish16)material.onBeforeCompile=source.onBeforeCompile
       const color=source.color.clone(),emissive=source.emissive?.clone()
       const srgb=color.clone().convertLinearToSRGB()
       const tone=(Math.max(srgb.r,srgb.g,srgb.b)+Math.min(srgb.r,srgb.g,srgb.b))*.5
@@ -69,7 +88,7 @@ function createVehiclePaint(root,id){
     if(!o.isMesh)return
     let wheel=false
     for(let node=o;node;node=node.parent){
-      if(/^Wheel_(Front|Rear)_[LR](_|$)/.test(node.name)){wheel=true;break}
+      if(/^Wheel_(Front|Rear)_[LR](_|$)/.test(node.name)||(id==='citrine'&&/^Spare(_|$)/.test(node.name))){wheel=true;break}
       if(node===root)break
     }
     o.material=Array.isArray(o.material)?o.material.map(m=>assign(m,wheel)):assign(o.material,wheel)

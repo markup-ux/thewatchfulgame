@@ -9,7 +9,7 @@
       if(!response.ok)throw Error('Asset index unavailable')
       return response.json()
     }
-    // These four files ship with the page, independently of the stored collections.
+    // Prefer the current game models. Keep the older on-site collection as a fallback.
     const reportURL=origin+'/library-scans.json'
     const [data,vehicles,report]=await Promise.all([
       getCatalog(origin+'/library.json').catch(()=>({models:[],previews:{}})),
@@ -17,7 +17,7 @@
       getCatalog(reportURL).catch(()=>null)
     ])
     if(!data.previews||!Array.isArray(data.models))throw Error('Invalid catalog')
-    const names=new Set(['Nocturne','Redline','Sundog','Bastion'])
+    const names=new Set(Object.values(window.VehicleExport.names))
     const sameOrigin=new Set()
     for(const car of vehicles){
       if(!names.delete(car.name)||car.id!=='Vehicles/'+car.name||car.category!=='Vehicles'||
@@ -32,9 +32,14 @@
       car.files[0].url=local(car.files[0].url)
       car.views=car.views.map(local)
     }
-    const ids=new Set(vehicles.map(m=>m.id))
-    const partial=!data.models.length||!vehicles.length
-    data.models=vehicles.concat(data.models.filter(m=>!ids.has(m.id)))
+    const fleet=new Map(vehicles.map(m=>[m.id,m]))
+    for(const m of data.models)if(m.category==='Vehicles'){
+      if(!Object.values(window.VehicleExport.names).includes(m.name)||m.id!=='Vehicles/'+m.name||
+         m.files.length!==1||m.files[0].ext!=='GLB'||m.views.length!==2)throw Error('Invalid fleet update')
+      fleet.set(m.id,m)
+    }
+    const partial=!data.models.length||fleet.size<Object.keys(window.VehicleExport.names).length
+    data.models=[...fleet.values(),...data.models.filter(m=>m.category!=='Vehicles')]
     if (!data.models.length) throw Error('No published entries')
     const sums=new Map()
     for(const entry of data.models) {
@@ -56,7 +61,7 @@
     checksums.href=URL.createObjectURL(new Blob(lines,{type:'text/plain;charset=utf-8'}))
     checksums.hidden=false
     const main=document.createElement('script')
-    main.src='library.js?v=8'
+    main.src='library.js?v=11'
     await new Promise((resolve,reject)=>{
       main.addEventListener('load',resolve)
       main.addEventListener('error',reject)

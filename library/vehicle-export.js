@@ -2,7 +2,11 @@
 ;(function(){
   'use strict'
   const encoder=new TextEncoder()
-  const vehicles={red:'Redline',orange:'Sundog',steel:'Bastion',suv:'Nocturne'}
+  const vehicles={
+    red:'Redline',orange:'Sundog',steel:'Bastion',suv:'Nocturne',
+    amaranth:'Amaranth',aureole:'Aureole',citrine:'Citrine',nautilus:'Nautilus',
+    selene:'Selene',auric:'Auric'
+  }
   function check(ok,message){
     if(!ok)throw new Error(message)
   }
@@ -152,10 +156,13 @@
     return zip
   }
 
-  function create({source,id,name,colors={},THREE=globalThis.THREE}){
+  function create({source,id,name,colors={},THREE=globalThis.THREE,withZip=true}){
     check(Object.prototype.hasOwnProperty.call(vehicles,id),'Unknown vehicle')
     check(THREE?.MeshStandardMaterial&&typeof createVehiclePaint==='function','Load Three.js and paint.js before vehicle export')
     const model=readModel(source)
+    // Different vehicles may use the same material names. A matching paint
+    // group alone no longer proves that the code belongs to this vehicle.
+    check(model.doc.nodes?.[0]?.name===vehicles[id],'Vehicle ID does not match the GLB')
     const {selection,changed}=paintModel(model.doc,id,colors,THREE)
     const glb=changed?model.encode():model.bytes.slice()
     const code=['TW1',id,...Object.entries(selection).map(([key,value])=>key+'='+value.slice(1).toUpperCase())].join('/')
@@ -171,8 +178,9 @@
       'Choose Paint code, paste the line below, then choose Preview and Save colors.',
       'Parts omitted from the code use their factory finish.','',code,''
     ].join('\r\n')
-    const zip=archive([[filename+'.glb',glb],[filename+'.json',encoder.encode(config)],['README.txt',encoder.encode(info)]])
+    // A GLB-only download needn't allocate a second copy of the 4K maps.
+    const zip=withZip?archive([[filename+'.glb',glb],[filename+'.json',encoder.encode(config)],['README.txt',encoder.encode(info)]]):undefined
     return {glb,code,config,zip,filename}
   }
-  globalThis.VehicleExport={create}
+  globalThis.VehicleExport={create,names:Object.freeze(vehicles)}
 })()

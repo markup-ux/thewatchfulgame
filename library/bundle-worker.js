@@ -38,7 +38,7 @@ async function readSelection(request) {
     const hosted = target.origin === assetHost && url === assetHost + target.pathname &&
       /^\/files\/[a-f0-9]{64}\/[^/]+$/.test(target.pathname)
     const vehicle = url === self.location.origin + target.pathname &&
-      /^\/library\/vehicles\/(Nocturne|Redline|Sundog|Bastion)\.glb$/.test(target.pathname)
+      /^\/library\/vehicles\/(Nocturne|Redline|Sundog|Bastion|Amaranth|Aureole|Citrine|Nautilus|Selene|Auric)\.glb$/.test(target.pathname)
     requireValid(hosted || vehicle)
     const leaf = decodeURIComponent(target.pathname.split('/').pop())
     requireValid(!/[\\/\x00-\x1f]/.test(leaf))

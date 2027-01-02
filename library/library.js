@@ -286,7 +286,7 @@ function openModel(option) {
   statusMessage('Loading 3D model…')
   queued=requestAnimationFrame(async()=>{
     try {
-      viewer = await import('./viewer.js?v=6')
+    viewer = await import('./viewer.js?v=11')
       signal.throwIfAborted()
       await viewer.display(option,signal)
       signal.throwIfAborted()
@@ -513,7 +513,7 @@ function showDetails(asset) {
   $('related').replaceChildren()
   if (asset.parent) {
     const related=models.filter(m=>m.id!==asset.id && m.parent===asset.parent && m.category!==asset.category &&
-      ['Characters','Materials','Animations','Equipment'].includes(m.category))
+      (asset.parent==='Meridian Hall and Circuit'||['Characters','Materials','Animations','Equipment'].includes(m.category)))
     if (related.length) $('related').append(el('h3','Related assets'))
     for (const target of related) {
       const next=el('button',target.name+' ↗')

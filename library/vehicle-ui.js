@@ -9,7 +9,7 @@ window.vehicleUI = (() => {
   const palette = byId('vehicle-palette')
   const downloads = byId('vehicle-export')
   const status = byId('vehicle-notice')
-  const ids = new Map([['Redline','red'],['Sundog','orange'],['Bastion','steel'],['Nocturne','suv']])
+  const ids = new Map(Object.entries(window.VehicleExport?.names || {}).map(([id,name])=>[name,id]))
   let editor, session
 
   function paintChanged(colors) {
@@ -55,7 +55,7 @@ window.vehicleUI = (() => {
     }
     try {
       const {source,id,name,colors,THREE} = session
-      const result = VehicleExport.create({source,id,name,colors,THREE})
+      const result = VehicleExport.create({source,id,name,colors,THREE,withZip:ext==='zip'})
       const type = ext==='zip' ? 'application/zip' : 'model/gltf-binary'
       const url = URL.createObjectURL(new Blob([result[ext]],{type}))
       const link = document.createElement('a')
@@ -83,8 +83,9 @@ window.vehicleUI = (() => {
     const painter = createVehiclePaint(root,id)
     if (!painter.parts.length) return
     const canopy = root.getObjectByName('Canopy')
-    const door = root.getObjectByName('Door_L')
-    const {driverPelvis,canopyAngleZ,canopyHinge,canopyRise,doorSwing} = root.userData
+    const {driverPelvis,canopyAngleZ,canopyHinge,canopyRise,doorSwing,openSeat} = root.userData
+    const side = driverPelvis?.[2]>0 ? 1 : -1
+    const door = root.getObjectByName(side>0?'Door_R':'Door_L')
     const home = center.clone()
     let cabin = false
 
@@ -94,15 +95,18 @@ window.vehicleUI = (() => {
         canopy.position.y = canopyHinge[1]+(cabin?canopyRise:0)
         canopy.rotation.z = cabin?canopyAngleZ:0
       }
-      if (door) door.rotation.y = cabin?-doorSwing:0
+      if (door) door.rotation.y = cabin?side*doorSwing:0
       center.copy(home)
       if (cabin) {
         center.fromArray(driverPelvis)
-        center.x += .17
-        center.y += .31
-        view.set(-.22,door ? .25 : .94,-1)
+        center.x += openSeat ? .22 : .17
+        center.y += openSeat ? .14 : .31
+        view.set(openSeat ? -.48 : -.22,door ? .25 : .94,side)
       } else if (key==='rear') view.set(-1,.32,-.67)
       else if (key==='side') view.set(0,.16,-1)
+      // Start on the same flank as each Meridian vehicle's rendered card.
+      else if (id==='selene') view.set(1,.28,.86)
+      else if (id==='auric') view.set(.69,.14,1)
       else view.set(.86,.35,-1)
       view.normalize()
       if (refresh) resetView()
@@ -130,6 +134,7 @@ window.vehicleUI = (() => {
       target:dialog.querySelector('.split'), onView:key=>session?.angle(key),
       onChange:paintChanged, onClose:endEditing
     })
+    byId('finishEditor').querySelector('[data-angle="cabin"]').textContent = openSeat ? 'Saddle' : 'Cabin'
     angle('front',false)
     session = {id,name,colors:{},painter,angle,source,THREE,invalidate}
     for (const {key,color} of painter.parts.slice(0,3)) {
